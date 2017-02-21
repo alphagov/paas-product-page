@@ -1,4 +1,4 @@
-# GOV.UK PaaS Product Page 
+# GOV.UK PaaS Product Page
 
 This is the source for the PaaS product page at https://www.cloud.service.gov.uk/
 
@@ -16,3 +16,16 @@ It is based on: https://github.com/alphagov/product-page-example
 Check in your changes to master.
 
 Run ./deploy - you will need the correct PaaS permissions.
+
+## Redirection rules
+
+This project adds a custom `nginx.conf` that  supports redirection for a set
+of given domains. The domains should be in the `Host` or  X-Forwarded-Host`
+(for cloudfront) of the request header.
+
+This is useful for redirecting from an old domain or add a `www` prefix,
+like `cloud.service.gov.uk` to `www.cloud.service.gov.uk`.
+
+To change configure it, add the environment variable `REDIRECT_RULES` as follows:
+
+    REDIRECT_RULES=cloud.service.gov.uk:www.cloud.service.gov.uk,government-paas-developer-docs.readthedocs.io:www.cloud.service.gov.uk
