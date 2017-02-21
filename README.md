@@ -29,3 +29,5 @@ like `cloud.service.gov.uk` to `www.cloud.service.gov.uk`.
 To change configure it, add the environment variable `REDIRECT_RULES` as follows:
 
     REDIRECT_RULES=cloud.service.gov.uk:www.cloud.service.gov.uk,government-paas-developer-docs.readthedocs.io:www.cloud.service.gov.uk
+
+Currently the rules are predefined in the `manifest.yml`.

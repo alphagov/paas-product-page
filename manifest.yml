@@ -5,3 +5,5 @@ applications:
   path: ./build
   buildpack: staticfile_buildpack
   instances: 2
+  env:
+    REDIRECT_RULES: "cloud.service.gov.uk:www.cloud.service.gov.uk"
